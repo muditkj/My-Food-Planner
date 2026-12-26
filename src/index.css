@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Eczar", "Noto Sans Devanagari", Georgia, serif;
+  --font-sans: "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-canvas: #F6F7F5;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EEF1EC;
+  --color-line: #DFE4DC;
+  --color-line-strong: #C7D0C3;
+  --color-ink: #181C18;
+  --color-ink-muted: #4F5850;
+  --color-ink-subtle: #667168;
+  --color-accent: #1F5E3B;
+  --color-accent-hover: #17482D;
+  --color-accent-soft: #E6F2EA;
+  --color-warn: #A35708;
+  --color-warn-soft: #FBF1E3;
+  --color-danger: #9B2C2C;
+  --color-danger-soft: #FBECEC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    line-height: 1.55;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    font-family: inherit;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.tap-highlight-none {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
